@@ -1,0 +1,159 @@
+{
+  "$schema": "https://ledger.local/schema/design-tokens.v1.json",
+  "meta": {
+    "product": "Ledger",
+    "version": "1.0.0-M1",
+    "note": "单一事实源。Flutter 侧由 lib/core/theme/tokens.dart 镜像本文件；Web 原型由 CSS 变量镜像。改色只改这里再同步两处。",
+    "units": { "spacing": "dp/pt", "radius": "dp/pt", "fontSize": "sp", "duration": "ms" }
+  },
+  "color": {
+    "light": {
+      "brand": {
+        "primary": "#1F6F5C",
+        "primaryPressed": "#19594A",
+        "primarySoft": "#E8F1EE",
+        "onPrimary": "#FFFFFF",
+        "accent": "#FF6B4A",
+        "accentSoft": "#FFEDE8",
+        "income": "#4A6FA5",
+        "incomeSoft": "#ECF0F7"
+      },
+      "surface": {
+        "bg": "#FAF6EF",
+        "card": "#FFFFFF",
+        "cardElevated": "#FFFFFF",
+        "sheet": "#FFFFFF",
+        "overlay": "#1A1A1A66",
+        "divider": "#ECE7DE",
+        "border": "#ECE7DE",
+        "scrim": "#00000040"
+      },
+      "text": {
+        "primary": "#1A1A1A",
+        "secondary": "#6B6B6B",
+        "tertiary": "#9E9E9E",
+        "disabled": "#C4BFB6",
+        "onAccent": "#FFFFFF"
+      },
+      "state": {
+        "success": "#1F6F5C",
+        "warning": "#C9A227",
+        "danger": "#D4553A",
+        "info": "#4A6FA5"
+      },
+      "budget": {
+        "calm": "#1F6F5C",
+        "watch": "#C9A227",
+        "alert": "#FF6B4A",
+        "over": "#D4553A",
+        "track": "#ECE7DE"
+      },
+      "chart": ["#1F6F5C", "#3E8E7E", "#7FB6A8", "#FF6B4A", "#FFB199", "#4A6FA5", "#8FA8D4", "#C9C2B6"],
+      "chartSemantic": { "expenseSeries": "#FF6B4A", "incomeSeries": "#4A6FA5", "netLine": "#1A1A1A" }
+    },
+    "dark": {
+      "brand": {
+        "primary": "#2E9B80",
+        "primaryPressed": "#26806A",
+        "primarySoft": "#16302A",
+        "onPrimary": "#0A0A0A",
+        "accent": "#FF8166",
+        "accentSoft": "#3A1F19",
+        "income": "#6C8FC4",
+        "incomeSoft": "#1B2431"
+      },
+      "surface": {
+        "bg": "#121212",
+        "card": "#1A1A1A",
+        "cardElevated": "#212121",
+        "sheet": "#1A1A1A",
+        "overlay": "#00000099",
+        "divider": "#2A2A2A",
+        "border": "#2A2A2A",
+        "scrim": "#00000080"
+      },
+      "text": {
+        "primary": "#F2F2F2",
+        "secondary": "#A0A0A0",
+        "tertiary": "#6E6E6E",
+        "disabled": "#4A4A4A",
+        "onAccent": "#121212"
+      },
+      "state": {
+        "success": "#2E9B80",
+        "warning": "#D9B44A",
+        "danger": "#E5705A",
+        "info": "#6C8FC4"
+      },
+      "budget": {
+        "calm": "#2E9B80",
+        "watch": "#D9B44A",
+        "alert": "#FF8166",
+        "over": "#E5705A",
+        "track": "#2A2A2A"
+      },
+      "chart": ["#2E9B80", "#4AA695", "#8FC4B6", "#FF8166", "#FFC0AC", "#6C8FC4", "#A3B8DE", "#B8B2A6"],
+      "chartSemantic": { "expenseSeries": "#FF8166", "incomeSeries": "#6C8FC4", "netLine": "#F2F2F2" }
+    }
+  },
+  "typography": {
+    "family": {
+      "zh": ["Source Han Sans SC", "PingFang SC", "Noto Sans SC", "sans-serif"],
+      "latin": ["Inter", "SF Pro Text", "Helvetica Neue", "sans-serif"],
+      "numeric": ["Inter", "SF Pro Display", "sans-serif"]
+    },
+    "features": {
+      "numeric": "tabular-nums, slashed-zero",
+      "montserratAlt": "ss01"
+    },
+    "scale": {
+      "display": { "size": 34, "lineHeight": 40, "weight": 600, "tracking": -0.6, "numeric": true },
+      "h1": { "size": 24, "lineHeight": 32, "weight": 600, "tracking": -0.3, "numeric": false },
+      "h2": { "size": 20, "lineHeight": 28, "weight": 600, "tracking": -0.2, "numeric": false },
+      "body": { "size": 16, "lineHeight": 24, "weight": 400, "tracking": 0, "numeric": false },
+      "bodyStrong": { "size": 16, "lineHeight": 24, "weight": 600, "tracking": 0, "numeric": true },
+      "caption": { "size": 13, "lineHeight": 18, "weight": 400, "tracking": 0.1, "numeric": false },
+      "captionNumeric": { "size": 13, "lineHeight": 18, "weight": 500, "tracking": 0.2, "numeric": true },
+      "micro": { "size": 11, "lineHeight": 14, "weight": 400, "tracking": 0.2, "numeric": false }
+    },
+    "numeralRule": {
+      "currencySymbol": "prefix, same fontSize as integer part, 0.72 opacity, 2dp optical gap before first digit",
+      "decimalPart": "0.62 scale of integer part, same baseline, never bold-heavier than integer",
+      "shrinkLadder": [34, 30, 26, 22, 20, 18, 16],
+      "maxDigitsBeforeShrink": 9,
+      "overflow": "shrink via ladder, then truncate integer part with middle ellipsis '12,345,6…', never wrap to second line"
+    }
+  },
+  "radius": { "card": 20, "button": 14, "input": 12, "tag": 8, "pill": 999, "sheetTop": 24, "widget": 22 },
+  "spacing": { "xxs": 4, "xs": 8, "sm": 12, "md": 16, "lg": 20, "xl": 24, "xxl": 32, "gutter": 16, "cardPadding": 20, "sectionGap": 24 },
+  "border": { "width": 1, "style": "solid", "shadow": "none" },
+  "motion": {
+    "micro": { "duration": 180, "easing": "cubic-bezier(0.0, 0.0, 0.2, 1)" },
+    "page": { "duration": 300, "easing": "cubic-bezier(0.4, 0.0, 0.2, 1)" },
+    "numberRoll": { "duration": 400, "easing": "cubic-bezier(0.2, 0.0, 0.0, 1)", "staggerMs": 40 },
+    "sheet": { "duration": 260, "easing": "cubic-bezier(0.2, 0.0, 0.0, 1)" },
+    "overspendShake": { "duration": 220, "amplitude": 3, "times": 1 },
+    "successLift": { "duration": 240, "translateY": -4 },
+    "undoBarLife": { "duration": 10000, "linear": true }
+  },
+  "elevation": { "card": 0, "sheet": 0, "fab": 0, "note": "卡片一律无阴影，靠 1px 边框分层" },
+  "icon": { "stroke": 1.5, "grid": 24, "cornerRadius": 2, "style": "line-rounded" },
+  "sizes": {
+    "touchTargetMin": 44,
+    "fab": 56,
+    "fabTouch": 64,
+    "keypadKey": 56,
+    "keypadKeyGap": 8,
+    "undoBarHeight": 56,
+    "homeTriStatHeight": 232,
+    "listRowHeight": 64,
+    "detailActionRow": 56,
+    "widget": { "small": 158, "medium": 158, "large": 158, "xl": 158 }
+  },
+  "widgetSizes": {
+    "system1x1": { "w": 158, "h": 158, "name": "一键记" },
+    "system2x2": { "w": 158, "h": 158, "name": "预算环" },
+    "system4x2": { "w": 338, "h": 158, "name": "今日额度" },
+    "system4x4": { "w": 338, "h": 354, "name": "可用余额" }
+  }
+}
