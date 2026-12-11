@@ -304,6 +304,61 @@
   }
 
   // ---------------- 首页 ----------------
+  function tabBar() {
+    const tabs = [
+      { key: 'home', label: '首页', icon: '🏠', act: 'go-home' },
+      { key: 'list', label: '明细', icon: '🧾', act: 'go-list' },
+      { key: 'report', label: '报表', icon: '📊', act: 'go-report' },
+      { key: 'me', label: '我的', icon: '👤', act: 'go-me' },
+    ];
+    return `<nav class="tabbar">${tabs.map((t) => `
+      <button class="tab ${U.page === t.key ? 'on' : ''}" data-act="${t.act}">
+        <span class="tb-ic">${t.icon}</span><span class="tb-label">${t.label}</span>
+      </button>`).join('')}</nav>`;
+  }
+
+  function meHTML() {
+    const s = C.summarize(S, U.activeBook, new Date());
+    const bal = C.accountBalances(S);
+    const liquid = S.accounts.filter((a) => !a.deletedAt && ['cash', 'debit', 'alipay', 'wechat', 'credit', 'huabei', 'loan'].includes(a.type));
+    const rows = liquid.map((a) => {
+      const v = bal[a.id] || 0;
+      const neg = v < 0;
+      return `<div class="kv-row"><span class="k">${esc(a.name)}</span><span class="v num" style="${neg ? 'color:var(--danger)' : ''}">${neg ? '−' : ''}¥${C.formatCents(Math.abs(v))}</span></div>`;
+    }).join('');
+    return `<div class="page-head"><span class="h2">我的</span><button class="icon-btn" data-act="search" aria-label="搜索">⌕</button></div>
+    <div class="scroll">
+      <div class="pad" style="margin-top:16px">
+        <div class="card">
+          <div class="tri-label">可用余额 <span class="stepper">含全部账本</span></div>
+          <div class="cell-val" style="font-size:26px;margin-top:6px">¥${C.formatCents(s.available.cents)}</div>
+          <div class="cell-sub" style="margin-top:4px">本期应还 ¥${C.formatCents(s.available.creditDue)}</div>
+          <div class="split" style="margin:14px 0"></div>
+          <div class="row between">
+            <div class="cell"><div class="cell-label">本月支出</div><div class="cell-val" style="font-size:18px">¥${C.formatCents(s.month.spent)}</div></div>
+            <div class="cell"><div class="cell-label">本月收入</div><div class="cell-val" style="font-size:18px;color:var(--income)">¥${C.formatCents(s.month.income)}</div></div>
+          </div>
+        </div>
+
+        <div class="sec-head"><span class="t">账户</span></div>
+        <div class="card"><div class="kv">${rows}</div></div>
+
+        <div class="sec-head"><span class="t">账本</span></div>
+        <div class="card">
+          ${S.books.map((b) => `<div class="kv-row"><span class="k">${esc(b.name)}</span><span class="v">${b.id === U.activeBook ? '<span class="tag">当前</span>' : `<span class="tertiary">${b.type === 'travel' ? '旅行' : '个人'}</span>`}</span></div>`).join('')}
+        </div>
+
+        <div class="card" style="margin-top:16px;border-style:dashed">
+          <div class="row between">
+            <div><div style="font-size:14px;font-weight:600">同步与备份</div><div class="tertiary" style="margin-top:3px">离线可用，联网后自动补传；数据保存在本机浏览器</div></div>
+            <span class="state-pill state-calm">已保存</span>
+          </div>
+        </div>
+        <div style="height:100px"></div>
+      </div>
+    </div>`;
+  }
+
   function homeHTML() {
     const v = vState();
     const s = C.summarize(v, U.activeBook, new Date());
@@ -839,7 +894,8 @@
       <div class="pad">
         <div class="sec-head"><span class="t">花在哪</span><span class="a" data-act="go-list">看明细 ›</span></div>
         <div class="card">
-          <div class="seg-bars">
+          ${donutChart(r.categories)}
+          <div class="seg-bars" style="margin-top:16px">
             ${r.categories.slice(0, 6).map((c, i) => `<div class="seg-bar-row" data-act="filter-cat" data-id="${c.id}">
               <span class="nm">${esc(c.name)}</span>
               <span class="track"><span class="fill" style="width:${maxCat ? (c.cents / maxCat) * 100 : 0}%;background:${c.color}"></span></span>
@@ -848,8 +904,11 @@
           </div>
         </div>
 
-        <div class="sec-head"><span class="t">趋势</span><span class="a">累计</span></div>
-        <div class="card"><div class="spark" style="height:64px">${weekBars()}</div><div class="row between" style="margin-top:8px"><span class="tertiary">近 7 天</span><span class="tertiary">均值 ¥${C.formatCents(Math.round(r.expense / Math.max(1, new Date().getDate())))}/天</span></div></div>
+        <div class="sec-head"><span class="t">近 30 日趋势</span><span class="a">日均 ¥${C.formatCents(Math.round(r.expense / Math.max(1, new Date().getDate())))}</span></div>
+        <div class="card">${trendChart()}<div class="row between" style="margin-top:8px"><span class="tertiary">每日支出</span><span class="tertiary">共 ${r.count} 笔</span></div></div>
+
+        <div class="sec-head"><span class="t">近 7 天</span><span class="a">累计</span></div>
+        <div class="card"><div class="spark" style="height:64px">${weekBars()}</div><div class="row between" style="margin-top:8px"><span class="tertiary">柱状对比</span><span class="tertiary">均值 ¥${C.formatCents(Math.round(r.expense / Math.max(1, new Date().getDate())))}/天</span></div></div>
 
         <div class="sec-head"><span class="t">标签交叉</span><span class="a" data-act="open-tag">管理标签 ›</span></div>
         <div class="card">
@@ -866,6 +925,60 @@
       </div>
       <div style="height:40px"></div>
     </div>`;
+  }
+
+  function donutChart(cats) {
+    if (!cats.length) return '<div class="tertiary" style="padding:8px 0">本月还没有支出，占比环暂不显示。</div>';
+    const total = cats.reduce((s, c) => s + Math.max(0, c.cents), 0) || 1;
+    const R = 54, CIRC = 2 * Math.PI * R;
+    let offset = 0;
+    const arcs = cats.slice(0, 6).map((c) => {
+      const frac = Math.max(0, c.cents) / total;
+      const len = frac * CIRC;
+      const seg = `<circle cx="60" cy="60" r="${R}" fill="none" stroke="${c.color}" stroke-width="14"
+        stroke-dasharray="${len.toFixed(1)} ${(CIRC - len).toFixed(1)}" stroke-dashoffset="${(-offset).toFixed(1)}" stroke-linecap="butt"/>`;
+      offset += len;
+      return seg;
+    }).join('');
+    return `<div class="donut-wrap">
+      <svg width="120" height="120" viewBox="0 0 120 120">${arcs}</svg>
+      <div class="donut-center"><div class="num" style="font-size:18px;font-weight:600">${cats.length}</div><div class="tertiary">分类</div></div>
+    </div>
+    <div class="donut-legend">
+      ${cats.slice(0, 6).map((c) => `<div class="legend-row">
+        <span class="dot" style="background:${c.color}"></span>
+        <span class="nm">${esc(c.name)}</span>
+        <span class="pct">${(c.pct * 100).toFixed(0)}%</span>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  function trendChart() {
+    const days = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      const next = new Date(day.getTime() + C.DAY_MS);
+      const v = S.transactions
+        .filter((t) => !t.deletedAt && t.bookId === U.activeBook && new Date(t.occurredAt) >= day && new Date(t.occurredAt) < next)
+        .reduce((sum, t) => sum + C.expenseDelta(t), 0);
+      days.push(Math.max(0, v));
+    }
+    const max = Math.max(1, ...days);
+    const W = 320, H = 80, pad = 6;
+    const x = (i) => pad + (i * (W - pad * 2)) / (days.length - 1);
+    const y = (v) => H - pad - (v / max) * (H - pad * 2);
+    const pts = days.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const area = `${pad},${H - pad} ${pts} ${W - pad},${H - pad}`;
+    const last = days[days.length - 1];
+    const label = new Date().getDate();
+    return `<svg class="trend-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <polygon points="${area}" fill="var(--primary-soft)" opacity=".7"/>
+      <polyline points="${pts}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${x(days.length - 1)}" cy="${y(last)}" r="3.5" fill="var(--primary)"/>
+    </svg>
+    <div class="row between" style="margin-top:6px"><span class="tertiary">近 30 日 · 今日 ¥${C.formatCents(last)}</span><span class="tertiary">${label} 号</span></div>`;
   }
 
   function tagMatrixHTML() {
@@ -1066,6 +1179,7 @@
     else if (U.page === 'detail') body = detailHTML();
     else if (U.page === 'report') body = reportHTML();
     else if (U.page === 'inbox') body = inboxHTML();
+    else if (U.page === 'me') body = meHTML();
 
     let sheet = '';
     if (U.sheet === 'entry') sheet = entrySheet();
@@ -1077,7 +1191,7 @@
     else if (U.sheet === 'search') sheet = searchSheet();
 
     const toastHTML = U.toast ? `<div class="toast">${esc(U.toast)}</div>` : '';
-    app.innerHTML = body + sheet + toastHTML;
+    app.innerHTML = body + sheet + toastHTML + tabBar();
 
     document.documentElement.setAttribute('data-theme', U.theme);
     if (sc) {
@@ -1374,7 +1488,9 @@
         render(); return;
       case 'go-list': U.page = 'list'; U.filter = {}; render(); return;
       case 'go-report': U.page = 'report'; render(); return;
-      case 'go-settings': toast('设置：主题、安全、组件配置在 M2 完整展开'); return;
+      case 'go-home': U.page = 'home'; U.selecting = false; U.batch = []; render(); return;
+      case 'go-me': U.page = 'me'; render(); return;
+      case 'go-settings': U.page = 'me'; render(); return;
       case 'search': U.sheet = 'search'; U.searchDraft = ''; render(); return;
       case 'apply-search': {
         const q = (U.searchDraft || '').trim();
